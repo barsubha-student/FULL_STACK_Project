@@ -1,0 +1,55 @@
+*{
+    font-family:Cambria, Cochin, Georgia, Times, 'Times New Roman', serif;
+}
+/* navbar */
+.navbar{
+    height: 5rem;
+    background-color: white;
+}
+.navbar-brand i{
+    font-size: 2rem;
+    color:rgb(132, 34, 34)
+}
+.nav-link{
+    color:rgba(15, 3, 3, 0.845) !important;
+    font-weight: 600;
+}
+
+/* card */
+.listing-card{
+    border:none !important;
+    margin-bottom: 2rem;
+}
+
+.card-img-top{
+    border-radius: 1rem !important;;
+    width: 100%;
+    object-fit: cover;
+    height:20rem;
+}
+.card-body{
+    padding: 0;
+}
+.card-text{
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.listing-link {
+    text-decoration: none;
+    color: inherit;
+}
+
+.card {
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.card:hover {
+    transform: translateY(-5px);
+}
+
+/* show-page */
+.show-img{
+    height:30vh;
+}

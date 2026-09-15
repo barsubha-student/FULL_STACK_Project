@@ -1,0 +1,95 @@
+<%layout("/layouts/boilerplate.ejs")%>
+<body>
+  <div class="row">
+    <div class="col-8 offset-2">
+      <div class="card mt-3 listing-card">
+        <p class="card-text"><%= data.title%></p>
+
+        <img
+          src="<%= data.image%>"
+          class="card-img-top show-img"
+          alt="some inage"
+        />
+      </div>
+        <div class="card-text ">User: <%= data.owner.username%></div>
+        <div class="card-text mt-1"><%= data.description %></div>
+        <div class="card-text mt-1"><%= data.location %></div>
+        <div class="card-text mt-1"><%= data.country %></div>
+        <div class="card-textmt-1">&#8377;<%= data.price.toLocaleString("en-in")%></div>
+      
+<!-- //botton inline -->
+      <div class="mb-4">
+        <% if(currUser && data.owner._id.equals(currUser._idf)){%>
+        <a
+          href="/listings/<%= data._id %>/edit"
+          class="btn btn-outline-success"
+        >
+          Edit
+        </a>
+
+        <form
+          action="/listings/<%= data._id %>?_method=DELETE"
+          method="POST"
+          class="d-inline"
+        >
+          <button type="submit" class="btn btn-outline-danger">Delete</button>
+        </form>
+        <%}%>
+      </div>
+
+
+    </div>
+  </div>
+  <hr>
+  <!-- review -->
+  <div class="row" mb-3>
+    <% if(currUser){%>
+    <div class="col-8 offset-3">
+      <h4>Leave a review: </h4>
+      <form action="/listings/<%=data._id%>/reviews" method="post" class="needs-validation" novalidate>
+        <div mb-3 mt-3>
+        <label for="rating"  >Rating</label>
+        <input type="range" class="form-range" min="1" max="5" id="rating" name="review[rating]">
+      </div>
+
+        <div mb-3 mt-3>
+        <label for="comment" class="form-label">Inter your valuable feedback: </label>
+        <textarea for="comment" class="form-control" name="review[comment]" cols="30" rows="5" required></textarea>
+        <div class="invalid-feedback">Please provide a valuable feedback</div>
+
+      </div>
+        <button class=" mt-2 btn btn-outline-success">Click me</button>
+      
+      </form>
+    </div>
+    <%}%>
+  </div>
+
+  <hr>
+  <h2 class="mt-3">All Reviews:</h2>
+
+<div class="row">
+  <% for (let review of data.reviews) { %>
+
+    <div class="col-md-6 ">
+      <div class="card  mt-3 p-3 ">
+        <div class="card-body">
+          <div class="card-text">@<%= review.author.username%></div>
+
+          <div class="card-text">
+            <%= review.comment %>
+          </div>
+
+          <div class="card-text">
+            Rating: <%= review.rating %> ⭐
+          </div>
+        </div>
+        <form action="/listings/<%= data._id%>/reviews/<%=review._id %>?_method=DELETE" method="post">
+          <button class="btn btn-sm btn-dark">Delete</button>
+        </form>
+      </div>
+    </div>
+
+  <% } %>
+</div>
+</body>
